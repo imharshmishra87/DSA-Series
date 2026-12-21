@@ -8,7 +8,7 @@ def inversionCount(arr: list[int]) -> int:
     return count
 
 
-print(inversionCount(arr=[2, 3, 4, 5, 6]))
+# print(inversionCount(arr=[2, 3, 4, 5, 6]))
 
 # Optimal Solution
 
@@ -58,4 +58,59 @@ class Solution:
 
 
 obj = Solution()
-print(obj.inversionCount(arr=[2, 4, 1, 3, 5]))
+# print(obj.inversionCount(arr=[2, 4, 1, 3, 5]))
+
+
+"""Practice """
+
+
+def inversionCount(arr: list[int]) -> int:
+    def Merge(arr: list[int], start: int, end: int, mid: int) -> list[int]:
+        lefthalf = arr[start : mid + 1]
+        righthalf = arr[mid + 1 : end + 1]
+        m, n = len(lefthalf), len(righthalf)
+        i, j = 0, 0
+        inversion_count = 0
+        sorted_array = []
+        while i < m and j < n:
+            if lefthalf[i] <= righthalf[j]:
+                sorted_array.append(lefthalf[i])
+                i += 1
+            else:
+                sorted_array.append(righthalf[j])
+                inversion_count += len(lefthalf) - i
+                j += 1
+
+        while i < m:
+            sorted_array.append(lefthalf[i])
+            i += 1
+        while j < n:
+            sorted_array.append(righthalf[j])
+            j += 1
+
+        arr[start : end + 1] = sorted_array
+
+        return inversion_count
+
+    def Divide(arr: list[int], st: int, end: int):
+        if st < end:
+            mid = st + (end - st) // 2
+            left_inv = Divide(arr, st, mid)
+            right_inv = Divide(arr, mid + 1, end)
+            inv_count = Merge(arr, st, end, mid)
+            return left_inv + right_inv + inv_count
+        return 0
+
+    st = 0
+    end = len(arr) - 1
+    output = Divide(arr, st, end)
+    return output
+
+
+print(inversionCount(arr=[2, 4, 1, 3, 5]))
+
+"""Approach
+We will use the similar approach as merge sort, start by first desigining the sorted array logic.
+Our mergesort function will accept 4 prams, 1.arr, 2.start, 3.mid, 4.end the goal is simple to sort and merge the array but with one extension and that is inversion count when the lefthalf > righthalf than we will update the inversion count value else everything will remain same and one more thing after the entire process is completed we will update the sorted array is arr[start:end+1]=sorted_array
+
+further the divide func accepts prams as arr, start and end checks if start<end and does it's part"""
