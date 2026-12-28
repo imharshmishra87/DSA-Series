@@ -2,7 +2,7 @@
 
 from typing import List
 
-"""Brute force solution"""
+"""Brute force solution Time complexity is O(N**2) and space complexity is O(1)"""
 
 
 def Stocks(nums: List[int]) -> int:
@@ -20,7 +20,7 @@ def Stocks(nums: List[int]) -> int:
 
 # print(Stocks(nums=[7, 1, 5, 3, 6, 4]))
 
-"""Optimal solution"""
+"""Optimal solution Time complexity is O(N) and space complexity is O(1)"""
 
 
 def OptimalStocks(nums: List[int]) -> int:
