@@ -17,7 +17,7 @@ def LowerBounds(nums: List[int], target: int) -> int:
     return minlowerbound
 
 
-print(LowerBounds(nums=[100, 200, 300, 400, 500, 600, 700, 800, 900], target=400))
+# print(LowerBounds(nums=[100, 200, 300, 400, 500, 600, 700, 800, 900], target=400))
 
 
 def UpperBounds(nums: List[int], target: int) -> int:
@@ -36,4 +36,4 @@ def UpperBounds(nums: List[int], target: int) -> int:
     return upperbound
 
 
-print(UpperBounds(nums=[100, 200, 300, 400, 500, 600, 700, 800, 900], target=400))
+print(UpperBounds(nums=[5, 7, 7, 8, 8, 10], target=8))
