@@ -10,3 +10,4 @@ def FindEquilbrium(nums: list[int]) -> int:
 
 
 print(FindEquilbrium(nums=[1, 3, 5, 2, 2]))
+"""The goal is preety simple maintain 3 variable, total sum, left_sum and right_sum , calculate right_sum=total_sum-left_sum-current_sum and than check if left and right both are equal if yes than return the index else return -1"""
