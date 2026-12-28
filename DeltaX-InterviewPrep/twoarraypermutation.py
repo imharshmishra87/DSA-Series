@@ -12,4 +12,11 @@ def checkPermutations(nums1: list[int], nums2: list[int]) -> bool:
     return all(count == 0 for count in my_hash.values())
 
 
-print(checkPermutations(nums1=[1, 2, 1, 2], nums2=[1, 8, 2, 1]))
+# print(checkPermutations(nums1=[1, 2, 1, 2], nums2=[1, 8, 2, 1]))
+
+
+"""Approach we will be using:
+Step1: check if the length of both the arrays are same if not than return false immediately
+Step2: Now We will use a dictionary and store the frequency count for all the elements in the arr1
+step3: Now for the second arr2 we will first check if the element does not exist return false else subtract the element  value by 1
+now return all(coutn==0 for count in dict.values())"""
