@@ -26,7 +26,7 @@ def issubsequence(nums: list[int], target: int) -> bool:
     return False
 
 
-# print(issubsequence(nums=[5, 9, 3, 4, 1], target=98))
+# print(issubsequence(nums=[5, 9, 3, 4, 1], target=9))
 
 
 """Return the first occurrence of the element that satisfy the given sum"""
