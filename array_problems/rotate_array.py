@@ -13,6 +13,8 @@ from typing import List
     2. Completely reverse the entire array eg:[1,2,3,4,5]-->[5,4,3,2,1] (0,n-1)
     3. Only reverse the k elements eg:[5,4,3,2,1]-->[4,5,3,2,1] (0,k-1)
     4. Reverse the remaining array eg:[4,5,3,2,1]-->[4,5,1,2,3] (k, n-1)
+
+    Time complexity will be O(N) and space complexity will be O(1)
 """
 
 
@@ -67,3 +69,24 @@ def RotateRightBetter(nums: List[int], k: int) -> List[int]:
 
 
 print(RotateRightBetter([1, 2, 3, 4, 5, 6, 7], k=3))
+
+
+def rotate_array_left(nums: List[int], k: int) -> List[int]:
+    n = len(nums)
+    k = k % n
+
+    def reverse_arr(left: int, right: int):
+        while left < right:
+            nums[left], nums[right] = nums[right], nums[left]
+            left += 1
+            right -= 1
+        return nums
+
+    reverse_arr(0, k - 1)
+    reverse_arr(k, n - 1)
+    reverse_arr(0, n - 1)
+
+    return nums
+
+
+print(rotate_array_left(nums=[1, 2, 56, 8, 9], k=1))
