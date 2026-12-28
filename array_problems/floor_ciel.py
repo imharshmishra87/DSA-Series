@@ -6,7 +6,8 @@ step1: find the mid of the array
 step2: if mid is equal to the target return the target as floor and ciel
 step3: if mid is greater than the target then update ciel to mid and move the right pointer to mid-1
 step4: if mid is smaller than the target then update floor to mid and move the left pointer to mid+1
-step5: return floor and ciel"""
+step5: return floor and ciel
+Time complexity is O(log2N), space complexity is O(1)"""
 
 
 def Floor_Ciel(nums: List[int], target: int) -> int:
